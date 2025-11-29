@@ -1,0 +1,40 @@
+<div class="user-list-container">
+  <h2>רשימת משתמשים</h2>
+
+  <button *ngIf="isAdmin" [routerLink]="['/user-form']" class="btn btn-success add-btn">
+    ➕ הוסף משתמש חדש
+  </button>
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>שם משתמש</th>
+        <th>אימייל</th>
+        <th>תפקיד</th>
+        <th>פעיל</th>
+        <th *ngIf="isAdmin">פעולות</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id | slice:0:4 }}...</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td [ngClass]="{'active-status': user.isActive, 'inactive-status': !user.isActive}">
+          {{ user.isActive ? '✅ כן' : '❌ לא' }}
+        </td>
+        <td *ngIf="isAdmin">
+          <button [routerLink]="['/user-form', user.id]" class="btn btn-sm btn-info">
+            ✏️ ערוך
+          </button>
+          <button (click)="deleteUser(user.id)" class="btn btn-sm btn-danger">
+            🗑️ מחק
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="users.length === 0">אין משתמשים במערכת.</p>
+</div>

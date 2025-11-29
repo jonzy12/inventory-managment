@@ -1,0 +1,46 @@
+<div class="user-form-container">
+  <h2>{{ pageTitle }}</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="username">שם משתמש:</label>
+      <input id="username" type="text" formControlName="username" class="form-control">
+      <div *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched" class="error-message">
+        שם משתמש הוא שדה חובה.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">אימייל:</label>
+      <input id="email" type="email" formControlName="email" class="form-control">
+      <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="error-message">
+        <span *ngIf="userForm.get('email')?.errors?.['required']">אימייל הוא שדה חובה.</span>
+        <span *ngIf="userForm.get('email')?.errors?.['email']">פורמט האימייל אינו תקין.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="role">תפקיד:</label>
+      <select id="role" formControlName="role" class="form-control">
+        <option value="User">משתמש רגיל</option>
+        <option value="Admin">אדמין</option>
+        <option value="Guest">אורח</option>
+      </select>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <input id="isActive" type="checkbox" formControlName="isActive">
+      <label for="isActive">משתמש פעיל</label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="userForm.invalid" class="btn btn-primary">
+        {{ isEditMode ? 'שמור שינויים' : 'הוסף משתמש' }}
+      </button>
+      <button type="button" [routerLink]="['/users']" class="btn btn-secondary">
+        בטל
+      </button>
+    </div>
+  </form>
+</div>
