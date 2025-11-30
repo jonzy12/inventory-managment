@@ -9,7 +9,6 @@ const LOGGED_IN_USER_KEY = 'logged_in_user';
   providedIn: 'root'
 })
 export class UserService {
-  // BehaviorSubject לניהול סטטוס ה-Login
   private loggedInUserSubject = new BehaviorSubject<User | null>(this.getLoggedInUserFromStorage());
   public loggedInUser$: Observable<User | null> = this.loggedInUserSubject.asObservable();
 
@@ -19,7 +18,6 @@ export class UserService {
     }
   }
 
-  // --- LOCAL STORAGE MANIPULATION ---
 
   private initDefaultUsers(): void {
     const defaultUser: User = {
@@ -30,6 +28,30 @@ export class UserService {
       isActive: true
     };
     this.saveUsersToStorage([defaultUser]);
+  }
+   public getFilteredUsers(loggedInUser: User | null): User[] {
+    const allUsers = this.getUsersFromStorage();
+
+    if (!loggedInUser) {
+        return []; // אם לא מחובר, לא מציג כלום
+    }
+
+    // Admin רואה את כולם
+    if (loggedInUser.role === 'Admin') {
+        return allUsers;
+    }
+    
+    // Member רואה את כולם (Admin, Member, User)
+    if (loggedInUser.role === 'special friend') {
+        return allUsers;
+    }
+
+    // User (משתמש רגיל) רואה רק משתמשים רגילים (User)
+    if (loggedInUser.role === 'User') {
+        return allUsers.filter(u => u.role === 'User');
+    }
+
+    return [];
   }
 
   private getUsersFromStorage(): User[] {
@@ -47,7 +69,7 @@ export class UserService {
     } else {
       localStorage.removeItem(LOGGED_IN_USER_KEY);
     }
-    this.loggedInUserSubject.next(user); // עדכון המנויים
+    this.loggedInUserSubject.next(user); 
   }
 
   private getLoggedInUserFromStorage(): User | null {
@@ -55,7 +77,6 @@ export class UserService {
     return userJson ? JSON.parse(userJson) : null;
   }
 
-  // --- AUTH METHODS ---
 
   public login(username: string): boolean {
     const users = this.getUsersFromStorage();
@@ -74,7 +95,6 @@ export class UserService {
 
   public isLoggedIn(): Observable<boolean> {
     return this.loggedInUser$.pipe(
-      // מיפוי User | null ל-boolean
       (obs) => new Observable<boolean>(subscriber => {
         obs.subscribe(user => subscriber.next(!!user));
       })
@@ -89,9 +109,11 @@ export class UserService {
     );
   }
 
-  // --- USER MANAGEMENT METHODS (CRUD) ---
+ 
+
 
   public getAllUsers(): User[] {
+    
     return this.getUsersFromStorage();
   }
 
@@ -104,10 +126,8 @@ export class UserService {
     const index = users.findIndex(u => u.id === user.id);
 
     if (index > -1) {
-      // עריכה
       users[index] = user;
     } else {
-      // הוספה
       user.id = (Date.now() + Math.random()).toString(); 
       users.push(user);
     }

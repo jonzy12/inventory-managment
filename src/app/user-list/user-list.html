@@ -2,7 +2,7 @@
   <h2>רשימת משתמשים</h2>
 
   <button *ngIf="isAdmin" [routerLink]="['/user-form']" class="btn btn-success add-btn">
-    ➕ הוסף משתמש חדש
+     הוסף משתמש חדש
   </button>
 
   <table class="user-table">
@@ -23,14 +23,14 @@
         <td>{{ user.email }}</td>
         <td>{{ user.role }}</td>
         <td [ngClass]="{'active-status': user.isActive, 'inactive-status': !user.isActive}">
-          {{ user.isActive ? '✅ כן' : '❌ לא' }}
+          {{ user.isActive ? ' כן' : ' לא' }}
         </td>
         <td *ngIf="isAdmin">
           <button [routerLink]="['/user-form', user.id]" class="btn btn-sm btn-info">
-            ✏️ ערוך
+             ערוך
           </button>
           <button (click)="deleteUser(user.id)" class="btn btn-sm btn-danger">
-            🗑️ מחק
+             מחק
           </button>
         </td>
       </tr>

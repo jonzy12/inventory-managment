@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms'; // ייבוא ReactiveFormsModule
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UserService } from '../services/user';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common'; // נדרש ל-NGIF
+import { CommonModule } from '@angular/common'; 
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, ReactiveFormsModule], // הוספת ReactiveFormsModule ו-CommonModule
-  standalone: true, // הנחה שמדובר ברכיב Standalone
+  imports: [CommonModule, ReactiveFormsModule], 
+  standalone: true,
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })

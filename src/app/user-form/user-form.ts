@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms'; // ייבוא ReactiveFormsModule
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms'; 
 import { UserService } from '../services/user';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router'; // ייבוא RouterModule
+import { ActivatedRoute, Router, RouterModule } from '@angular/router'; 
 import { User } from '../models/user.model';
-import { CommonModule } from '@angular/common'; // נדרש ל-NGIF
+import { CommonModule } from '@angular/common'; 
 
 @Component({
   selector: 'app-user-form',
-  imports: [CommonModule, ReactiveFormsModule, RouterModule], // הוספת הייבוא החסר!
-  standalone: true, // הנחה שמדובר ברכיב Standalone
+  imports: [CommonModule, ReactiveFormsModule, RouterModule], 
+  standalone: true, 
   templateUrl: './user-form.html',
   styleUrls: ['./user-form.css']
 })
@@ -22,7 +22,7 @@ export class UserFormComponent implements OnInit {
   constructor(
     private userService: UserService,
     private router: Router,
-    private route: ActivatedRoute // קבלת פרמטר ID
+    private route: ActivatedRoute 
   ) { }
 
   ngOnInit(): void {
@@ -33,7 +33,6 @@ export class UserFormComponent implements OnInit {
       isActive: new FormControl(true, Validators.required),
     });
 
-    // בדיקה אם נשלח ID ב-URL (מצב עריכה)
     this.route.paramMap.subscribe(params => {
       this.userId = params.get('id');
       if (this.userId) {
@@ -47,7 +46,6 @@ export class UserFormComponent implements OnInit {
   loadUser(id: string): void {
     const user = this.userService.getUserById(id);
     if (user) {
-      // טעינת הערכים לטופס
       this.userForm.patchValue({
         username: user.username,
         email: user.email,

@@ -1,7 +1,7 @@
 export interface User {
-  id: string; // מזהה ייחודי של המשתמש
+  id: string; 
   username: string;
   email: string;
-  role: 'Admin' | 'User' | 'Guest'; // שימוש ב-Literal Types לדוגמה
+  role: 'Admin' | 'User'| 'special friend'; 
   isActive: boolean;
 }
